@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Projects</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 48px 20px 60px;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        body.light {
+            background: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #0f172a;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        h1 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #f8fafc;
+            margin-bottom: 10px;
+        }
+
+        body.light h1 { color: #0f172a; }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            font-weight: 400;
+        }
+
+        body.light .subtitle { color: #64748b; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.light .project-card {
+            background: #fff;
+            border-color: #e2e8f0;
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        body.light .project-card:hover {
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            background: #1e293b;
+        }
+
+        body.light .project-card img {
+            background: #e2e8f0;
+        }
+
+        .project-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+
+        body.light .project-card h2 { color: #0f172a; }
+
+        .project-card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            flex: 1;
+        }
+
+        body.light .project-card p { color: #64748b; }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px 20px;
+        }
+
+        .task-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a5b4fc;
+            background: rgba(99, 102, 241, 0.15);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        body.light .task-badge {
+            color: #4f46e5;
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-open {
+            padding: 8px 16px;
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-open:hover { background: #4338ca; }
+
+        .theme-switch-wrapper {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 56px;
+            height: 28px;
+        }
+
+        .theme-switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #334155;
+            border-radius: 28px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        body.light .slider { background: #cbd5e1; }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        input:checked + .slider { background: #4f46e5; }
+        input:checked + .slider:before { transform: translateX(28px); }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle" checked>
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Internship Projects</h1>
+            <p class="subtitle">CodeAlpha tasks — gallery, calculator, portfolio & music player</p>
+        </header>
+
+        <div class="projects-grid">
+            <div class="project-card" onclick="openTask('task1-image-gallery')">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=320&fit=crop" alt="Image Gallery preview">
+                <div class="project-body">
+                    <h2>Image Gallery</h2>
+                    <p>Filterable photo gallery with lightbox, categories, and dark mode.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="task-badge">Task 1</span>
+                    <button type="button" class="btn-open">Open</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openTask('task2-calculator')">
+                <img
+                    src="https://images.pexels.com/photos/6238018/pexels-photo-6238018.jpeg?auto=compress&cs=tinysrgb&w=600&h=320&fit=crop"
+                    alt="Calculator preview"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Casio_fx-82MS_calculator.jpg/640px-Casio_fx-82MS_calculator.jpg';"
+                >
+                <div class="project-body">
+                    <h2>Calculator</h2>
+                    <p>Clean calculator with history, keyboard support, and percentage.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="task-badge">Task 2</span>
+                    <button type="button" class="btn-open">Open</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openTask('task3-portfolio')">
+                <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=320&fit=crop" alt="Portfolio preview">
+                <div class="project-body">
+                    <h2>Portfolio</h2>
+                    <p>Personal portfolio with skills, projects, education, and contact.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="task-badge">Task 3</span>
+                    <button type="button" class="btn-open">Open</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openTask('task4-music-player')">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=320&fit=crop" alt="Music Player preview">
+                <div class="project-body">
+                    <h2>Music Player</h2>
+                    <p>Audio player with playlist, controls, and six real demo tracks.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="task-badge">Task 4</span>
+                    <button type="button" class="btn-open">Open</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTask(folderName) {
+            window.location.href = `${folderName}/index.html`;
+        }
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+
+        if (savedTheme === 'light') {
+            body.classList.add('light');
+            themeToggle.checked = false;
+        }
+
+        themeToggle.addEventListener('change', () => {
+            if (themeToggle.checked) {
+                body.classList.remove('light');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

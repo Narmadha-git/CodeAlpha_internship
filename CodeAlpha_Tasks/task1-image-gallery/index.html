@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery | Narmadha</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="light">
+    <a href="../index.html" class="back-home"><i class="fas fa-home"></i> Back to Home</a>
+
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider round">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+            </span>
+        </label>
+    </div>
+
+    <div class="container">
+        <h1>Image Gallery</h1>
+
+        <div class="categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="nature">Nature</button>
+            <button class="category-btn" data-category="city">City</button>
+            <button class="category-btn" data-category="animals">Animals</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+        <button type="button" class="close" aria-label="Close">&times;</button>
+        <button type="button" class="prev" aria-label="Previous">&#10094;</button>
+        <button type="button" class="next" aria-label="Next">&#10095;</button>
+        <img class="lightbox-content" id="lightbox-img" alt="">
+        <div class="caption" id="caption"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
